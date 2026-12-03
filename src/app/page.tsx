@@ -105,7 +105,8 @@ export default function Home() {
   ].filter(Boolean) as string[];
 
   const footerEl = (
-    <footer className="border-t border-navy/[0.08] bg-tint pb-20 lg:pb-0">
+    // pb-20: 모바일 하단 상담 바 자리. 준비 중 화면엔 바가 없어서 뺍니다.
+    <footer className={`border-t border-navy/[0.08] bg-tint ${site.maintenance ? "" : "pb-20 lg:pb-0"}`}>
       <div className="wrap t-small flex flex-col gap-6 py-14 text-muted sm:flex-row sm:items-start sm:justify-between">
         <Image src="/logo-header.png" alt="현샘영수" width={901} height={300} className="h-9 w-auto self-start" />
         <div className="space-y-1.5 sm:text-right">

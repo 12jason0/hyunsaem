@@ -7,6 +7,7 @@ export const metadata: Metadata = {
   title: site.title,
   description: site.description,
   openGraph: { title: site.title, description: site.description, siteName: site.name, locale: "ko_KR", type: "website" },
+  ...(site.maintenance && { robots: { index: false, follow: false } }),
 };
 
 export const viewport: Viewport = { themeColor: "#2b3346" };

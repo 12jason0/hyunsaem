@@ -8,6 +8,8 @@ export const site = {
     "현샘영수 공부방. 초등·중등 영어·수학, 고등 영어, 수행평가·탐구 코칭. 학생별 맞춤 지도와 매 수업 후 학부모 피드백으로 기초부터 내신까지 꼼꼼하게 관리합니다.",
   // 카카오톡 채널 주소로 바꿔주세요.
   kakaoUrl: "http://pf.kakao.com/_DjYmX/chat",
+  // true: "준비 중" 화면만 보이고 검색엔진 노출 안 함. false로 바꾸면 원래 홈페이지로 돌아옵니다.
+  maintenance: true,
 };
 
 export const nav = [

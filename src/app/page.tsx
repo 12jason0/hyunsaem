@@ -88,10 +88,10 @@ function CoursePanel({ c }: { c: Course }) {
   );
 }
 
-function KakaoButton({ className = "" }: { className?: string }) {
+function KakaoButton({ className = "", label = "카카오톡 상담" }: { className?: string; label?: string }) {
   return (
     <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className={`${btn} bg-kakao text-[#191919] hover:bg-[#f5dc00] ${className}`}>
-      카카오톡 상담
+      {label}
     </a>
   );
 }
@@ -103,6 +103,41 @@ export default function Home() {
     footer.bizNo && `사업자등록번호: ${footer.bizNo}`,
     footer.registrationNo && `개인과외교습자 신고번호: ${footer.registrationNo}`,
   ].filter(Boolean) as string[];
+
+  const footerEl = (
+    <footer className="border-t border-navy/[0.08] bg-tint pb-20 lg:pb-0">
+      <div className="wrap t-small flex flex-col gap-6 py-14 text-muted sm:flex-row sm:items-start sm:justify-between">
+        <Image src="/logo-header.png" alt="현샘영수" width={901} height={300} className="h-9 w-auto self-start" />
+        <div className="space-y-1.5 sm:text-right">
+          <p>{footer.location}</p>
+          {footerInfo.length > 0 && <p>{footerInfo.join(" · ")}</p>}
+          <p>
+            <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-navy">
+              카카오톡 채널
+            </a>
+          </p>
+        </div>
+      </div>
+      <p className="wrap t-small border-t border-navy/[0.08] py-6 text-muted">
+        © {new Date().getFullYear()} {footer.copyright}
+      </p>
+    </footer>
+  );
+
+  // 준비 중 화면: content.ts의 site.maintenance를 false로 바꾸면 원래 홈페이지가 보입니다.
+  if (site.maintenance) {
+    return (
+      <div className="flex min-h-svh flex-col">
+        <main className="flex flex-1 flex-col items-center justify-center bg-[#f7f6f3] px-6 py-20 text-center">
+          <Image src="/logo-header.png" alt="현샘영수 ENGLISH & MATH" width={901} height={300} priority className="h-12 w-auto lg:h-14" />
+          <h1 className="mt-10 text-[1.625rem] leading-[1.3] font-bold tracking-[-0.03em] text-balance text-navy lg:text-[2.25rem]">현재 홈페이지 준비 중입니다</h1>
+          <p className="t-body mt-4">상담은 카카오톡 채널로 문의해 주세요.</p>
+          <KakaoButton label="카카오톡 상담하기" className="mt-9 w-full max-w-xs sm:w-auto sm:px-14" />
+        </main>
+        {footerEl}
+      </div>
+    );
+  }
 
   return (
     <>
@@ -493,23 +528,7 @@ export default function Home() {
         </section>
       </main>
 
-      <footer className="border-t border-navy/[0.08] bg-tint pb-20 lg:pb-0">
-        <div className="wrap t-small flex flex-col gap-6 py-14 text-muted sm:flex-row sm:items-start sm:justify-between">
-          <Image src="/logo-header.png" alt="현샘영수" width={901} height={300} className="h-9 w-auto self-start" />
-          <div className="space-y-1.5 sm:text-right">
-            <p>{footer.location}</p>
-            {footerInfo.length > 0 && <p>{footerInfo.join(" · ")}</p>}
-            <p>
-              <a href={site.kakaoUrl} target="_blank" rel="noopener noreferrer" className="underline underline-offset-4 hover:text-navy">
-                카카오톡 채널
-              </a>
-            </p>
-          </div>
-        </div>
-        <p className="wrap t-small border-t border-navy/[0.08] py-6 text-muted">
-          © {new Date().getFullYear()} {footer.copyright}
-        </p>
-      </footer>
+      {footerEl}
 
       {/* PC 우측 하단 카카오톡 버튼 */}
       <a
